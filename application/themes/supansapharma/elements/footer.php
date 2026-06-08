@@ -6,6 +6,10 @@
 defined('C5_EXECUTE') or die('Access Denied.');
 
 use Concrete\Core\Area\GlobalArea;
+use Concrete\Core\Support\Facade\Site;
+use Concrete\Core\View\View;
+
+$site = Site::getSite();
 ?>
 
   </main><!-- /#main-content -->
@@ -23,11 +27,21 @@ use Concrete\Core\Area\GlobalArea;
         <div class="footer__brand">
           <div class="footer__brand-logo">
             <?php
-              $logo = \Concrete\Core\File\File::getByPath('/logo.png');
-              if ($logo) {
-                  echo '<img src="' . $logo->getURL() . '" alt="สุพรรณษาเภสัช" width="140" height="42">';
-              }
-            ?>
+              $themeUrl = $GLOBALS['spThemeUrl']
+                  ?? rtrim(DIR_REL . '/application/themes/supansapharma', '/');
+              $logoPath = DIR_BASE . '/application/themes/supansapharma/images/logo.svg';
+              if (file_exists($logoPath)) : ?>
+                <img
+                  src="<?= $themeUrl ?>/images/logo.svg"
+                  alt="<?= h($site->getSiteName()) ?>"
+                  width="140"
+                  height="42"
+                >
+              <?php else : ?>
+                <span style="font-size:1rem;font-weight:700;color:#fff;">
+                  <?= h($site->getSiteName()) ?>
+                </span>
+              <?php endif; ?>
           </div>
           <?php
             $a = new GlobalArea('Footer Brand');
@@ -78,14 +92,13 @@ use Concrete\Core\Area\GlobalArea;
 </div><!-- /.site-wrapper -->
 
 <?php
-  // Queue theme JS — ConcreteCMS injects it before </body>
-  $app  = \Concrete\Core\Support\Facade\Application::getFacadeApplication();
-  $html = $app->make('helper/html');
-  $view->addFooterItem($html->javascript($this->getThemeURL() . '/js/main.js'));
-
-  // ConcreteCMS outputs queued footer JS + toolbar scripts
-  \Concrete\Core\Support\Facade\View::getInstance()->renderFooterAssets();
+  // ดึง themeUrl จาก global ที่ header.php set ไว้ หรือ fallback
+  $themeUrl = $GLOBALS['spThemeUrl']
+      ?? rtrim(DIR_REL . '/application/themes/supansapharma', '/');
 ?>
+  <!-- Theme JS -->
+  <script src="<?= $themeUrl ?>/js/main.js"></script>
+  <!-- ConcreteCMS ResponseTransformer inject toolbar JS + block scripts ก่อน </body> อัตโนมัติ -->
 
 <script>
   // Mobile menu toggle
@@ -102,6 +115,8 @@ use Concrete\Core\Area\GlobalArea;
     });
   }());
 </script>
+
+<?php View::element('footer_required'); ?>
 
 </body>
 </html>

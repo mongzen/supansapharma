@@ -3,6 +3,9 @@
 // Modern CSS reset — W3C baseline
 // =============================================================================
 
+@use 'variables' as *;
+@use 'mixins' as *;
+
 *,
 *::before,
 *::after {

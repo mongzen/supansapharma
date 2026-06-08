@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<schema version="0.3">
+
+	<table name="btHomeHeroBanner">
+
+		<field name="bID" type="I">
+			<key/>
+			<unsigned/>
+		</field>
+
+		<field name="headline" type="X2">
+			<default value=""/>
+		</field>
+
+		<field name="subheadline" type="X2">
+			<default value=""/>
+		</field>
+
+		<field name="imageFileID" type="I">
+			<unsigned/>
+			<default value="0"/>
+		</field>
+
+		<field name="buttonPrimaryText" type="C" size="255">
+			<default value=""/>
+		</field>
+
+		<field name="buttonPrimaryUrl" type="C" size="255">
+			<default value=""/>
+		</field>
+
+		<field name="buttonSecondaryText" type="C" size="255">
+			<default value=""/>
+		</field>
+
+		<field name="buttonSecondaryUrl" type="C" size="255">
+			<default value=""/>
+		</field>
+
+	</table>
+
+</schema>

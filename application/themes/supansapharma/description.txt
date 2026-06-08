@@ -1,3 +1,3 @@
 Supansapharma — ธีมสำหรับเว็บไซต์ร้านยาสุพรรณษาเภสัช
 Responsive, W3C-compliant, SCSS-based ConcreteCMS theme
-Viewport 1600px | Container 1400px | Font: Noto Looped Thai UI
+Viewport 1600px | Container 1400px | Font: Noto Sans Thai Looped

@@ -1,0 +1,144 @@
+.home-hero-banner {
+	position: relative;
+	height: 673px;
+	background-image:
+		linear-gradient(180deg, rgba(1, 47, 37, 0.8) 0%, rgba(1, 47, 37, 0) 100%),
+		var(--home-hero-banner-bg);
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.home-hero-banner__inner {
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 24px;
+}
+
+.home-hero-banner__content {
+	display: flex;
+	width: 665px;
+	max-width: 100%;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 32px;
+}
+
+.home-hero-banner__title {
+	margin: 0;
+	color: #f6fbdf;
+	text-align: center;
+	font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+	font-size: 70px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 100px;
+}
+
+.home-hero-banner__subtitle {
+	margin: 0;
+	color: #f6fbdf;
+	text-align: center;
+	font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+	font-size: 22px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: normal;
+}
+
+.home-hero-banner__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 12px;
+}
+
+.home-hero-banner__button {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	min-width: 160px;
+	height: 52px;
+	padding: 0 28px;
+	border-radius: 9999px;
+	border: 1px solid transparent;
+	font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	transition: all 0.2s ease;
+}
+
+.home-hero-banner__button--light {
+	color: #173b35;
+	background: #f6fbdf;
+	border-color: #f6fbdf;
+}
+
+.home-hero-banner__button--light:hover,
+.home-hero-banner__button--light:focus {
+	color: #173b35;
+	background: #fff;
+	border-color: #fff;
+}
+
+.home-hero-banner__button--dark {
+	color: #f6fbdf;
+	background: #173b35;
+	border-color: #173b35;
+}
+
+.home-hero-banner__button--dark:hover,
+.home-hero-banner__button--dark:focus {
+	color: #f6fbdf;
+	background: #0f2924;
+	border-color: #0f2924;
+}
+
+@media (max-width: 991px) {
+	.home-hero-banner {
+		height: 560px;
+	}
+
+	.home-hero-banner__title {
+		font-size: 56px;
+		line-height: 78px;
+	}
+
+	.home-hero-banner__subtitle {
+		font-size: 20px;
+	}
+}
+
+@media (max-width: 767px) {
+	.home-hero-banner {
+		height: 500px;
+	}
+
+	.home-hero-banner__content {
+		gap: 22px;
+	}
+
+	.home-hero-banner__title {
+		font-size: 40px;
+		line-height: 56px;
+	}
+
+	.home-hero-banner__subtitle {
+		font-size: 18px;
+	}
+
+	.home-hero-banner__button {
+		min-width: 140px;
+		height: 46px;
+		font-size: 16px;
+		padding: 0 20px;
+	}
+}

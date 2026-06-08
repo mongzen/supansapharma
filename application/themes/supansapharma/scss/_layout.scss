@@ -3,6 +3,9 @@
 // Container, grid, section wrappers
 // =============================================================================
 
+@use 'variables' as *;
+@use 'mixins' as *;
+
 
 // -----------------------------------------------------------------------------
 // Container
@@ -121,7 +124,7 @@
 // Viewport-constrained wrapper (max 1600px body)
 // -----------------------------------------------------------------------------
 .site-wrapper {
-  max-width: $viewport-max;
+  // max-width: $viewport-max;
   margin-inline: auto;
   overflow-x: hidden;
 }

@@ -30,7 +30,7 @@ $view->inc('elements/header.php');
    Columns: text left, image right (on desktop)
 ========================================================================== */ ?>
 <section
-  class="hero section--forest"
+  class="home-hero-slot"
   aria-label="แบนเนอร์หลัก"
 >
   <?php

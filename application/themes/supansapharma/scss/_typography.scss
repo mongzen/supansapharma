@@ -3,11 +3,14 @@
 // Global font import + heading/body scale
 // =============================================================================
 
+@use 'variables' as *;
+@use 'mixins' as *;
+
 
 // -----------------------------------------------------------------------------
-// Google Fonts — Noto Looped Thai UI
+// Google Fonts — Noto Sans Thai Looped
 // -----------------------------------------------------------------------------
-@import url('https://fonts.googleapis.com/css2?family=Noto+Looped+Thai+UI:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@100..900&display=swap');
 
 
 // -----------------------------------------------------------------------------

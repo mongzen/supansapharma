@@ -3,21 +3,27 @@
  * elements/header.php
  * Site-wide header — loaded by every page template via $view->inc()
  *
- * ConcreteCMS v9 API:
- *  - ใช้ $html->css() / $html->javascript() แทน renderAssetGroup()
- *  - $this->getThemeURL() คือ URL ของ theme folder
- *  - $view->addHeaderItem() / $view->addFooterItem() สำหรับ inject assets
+ * หมายเหตุ ConcreteCMS v9:
+ *  - $this ใน template file = PageView → ไม่มี getThemeURL()
+ *  - ใช้ Theme::getSiteTheme()->getThemeURL() แทน
+ *  - ConcreteCMS auto-inject assets (toolbar, block CSS/JS) ก่อน </head> และ </body>
+ *    ผ่าน ResponseTransformer — ไม่ต้อง echo render method ใดๆ เพิ่ม
  */
 defined('C5_EXECUTE') or die('Access Denied.');
 
 use Concrete\Core\Area\GlobalArea;
-use Concrete\Core\Support\Facade\Application;
+use Concrete\Core\Page\Theme\Theme;
+use Concrete\Core\Support\Facade\Site;
+use Concrete\Core\View\View;
 
-$app  = Application::getFacadeApplication();
-$html = $app->make('helper/html');
+// $site ไม่ได้ inject อัตโนมัติใน template — ต้องดึงเอง
+$site = Site::getSite();
 
-// Queue theme CSS into <head> via ConcreteCMS asset pipeline
-$view->addHeaderItem($html->css($this->getThemeURL() . '/css/main.css'));
+// ดึง theme URL จาก Theme object — ใช้งานได้ใน template context
+$activeTheme = Theme::getSiteTheme();
+$themeUrl    = $activeTheme
+    ? rtrim($activeTheme->getThemeURL(), '/')
+    : rtrim(DIR_REL . '/application/themes/supansapharma', '/');
 ?>
 <!doctype html>
 <html lang="th" dir="ltr">
@@ -26,26 +32,26 @@ $view->addHeaderItem($html->css($this->getThemeURL() . '/css/main.css'));
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173B35">
 
-  <!-- W3C / SEO -->
   <title><?= h($c->getCollectionName()) ?> | สุพรรณษาเภสัช</title>
 
-  <!-- Google Fonts: Noto Looped Thai UI -->
+  <!-- Google Fonts: Noto Sans Thai Looped -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Looped+Thai+UI:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@100..900&display=swap"
     rel="stylesheet"
   >
 
-  <!-- ConcreteCMS injects required CSS + meta here automatically -->
-  <?php \Concrete\Core\Support\Facade\View::getInstance()->renderHeaderAssets(); ?>
+  <!-- Theme stylesheet -->
+  <link rel="stylesheet" href="<?= $themeUrl ?>/css/main.css">
+
+  <?php View::element('header_required'); ?>
 </head>
 
 <body class="<?= $c->getPageWrapperClass() ?>">
-
 <?php
-  // ConcreteCMS toolbar (admin bar) — outputs nothing on frontend
-  \Concrete\Core\Support\Facade\View::getInstance()->renderBodyHeaderAssets();
+  // ส่ง $themeUrl ต่อให้ footer.php ใช้ผ่าน global (วิธีง่ายที่สุดใน template scope)
+  $GLOBALS['spThemeUrl'] = $themeUrl;
 ?>
 
 <div class="site-wrapper">
@@ -57,17 +63,22 @@ $view->addHeaderItem($html->css($this->getThemeURL() . '/css/main.css'));
   <header class="navbar" role="banner">
     <div class="navbar__inner">
 
-      <!-- Logo -->
+      <!-- Logo — วาง logo.svg ไว้ที่ themes/supansapharma/images/logo.svg -->
       <a href="<?= DIR_REL ?>/" class="navbar__logo" aria-label="<?= h($site->getSiteName()) ?> — หน้าหลัก">
         <?php
-          // Use a file-manager image or fallback text
-          $logo = \Concrete\Core\File\File::getByPath('/logo.png');
-          if ($logo) {
-              echo '<img src="' . $logo->getURL() . '" alt="' . h($site->getSiteName()) . '" width="160" height="48">';
-          } else {
-              echo '<span style="font-size:1.25rem;font-weight:700;color:#173B35;">' . h($site->getSiteName()) . '</span>';
-          }
-        ?>
+          $logoPath = DIR_BASE . '/application/themes/supansapharma/images/logo.svg';
+          if (file_exists($logoPath)) : ?>
+            <img
+              src="<?= $themeUrl ?>/images/logo.svg"
+              alt="<?= h($site->getSiteName()) ?>"
+              width="160"
+              height="48"
+            >
+          <?php else : ?>
+            <span style="font-size:1.25rem;font-weight:700;color:#173B35;">
+              <?= h($site->getSiteName()) ?>
+            </span>
+          <?php endif; ?>
       </a>
 
       <!-- Main navigation (Global Area → manages as a Stack) -->
