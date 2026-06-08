@@ -1,0 +1,44 @@
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# ConcreteCMS runtime files
+application/config/
+application/files/
+application/cache/
+application/logs/
+
+# ConcreteCMS generated / vendor
+concrete/
+vendor/
+updates/
+
+# Composer
+composer.lock
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+.cache/
+
+# Uploads / backups
+*.sql
+*.sql.gz
+*.zip
+*.tar
+*.tar.gz
+backup/
+backups/
