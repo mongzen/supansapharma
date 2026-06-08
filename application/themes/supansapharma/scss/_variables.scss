@@ -1,0 +1,136 @@
+// =============================================================================
+// _variables.scss
+// Global design tokens — single source of truth
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// Brand Colours
+// -----------------------------------------------------------------------------
+$color-cream:        #E8DDC9;  // primary background, cards
+$color-dark-brown:   #2F2418;  // primary text, footer bg
+$color-tan:          #D8C39F;  // borders, muted accents
+$color-forest:       #173B35;  // hero bg, cta bg, headings
+$color-ivory:        #F7F2EA;  // section background (light)
+$color-orange:       #EF691C;  // CTA buttons, highlights
+
+// Semantic aliases
+$color-primary:      $color-forest;
+$color-secondary:    $color-orange;
+$color-text:         $color-dark-brown;
+$color-text-light:   #fff;
+$color-bg:           $color-ivory;
+$color-bg-alt:       $color-cream;
+$color-border:       $color-tan;
+$color-muted:        rgba($color-dark-brown, 0.55);
+
+
+// -----------------------------------------------------------------------------
+// Typography
+// -----------------------------------------------------------------------------
+$font-primary:       'Noto Looped Thai UI', 'Noto Sans Thai', sans-serif;
+$font-fallback:      system-ui, -apple-system, sans-serif;
+
+$font-size-base:     16px;
+$line-height-base:   1.65;
+
+// Type scale (rem)
+$font-size-xs:       0.75rem;    // 12px
+$font-size-sm:       0.875rem;   // 14px
+$font-size-md:       1rem;       // 16px
+$font-size-lg:       1.125rem;   // 18px
+$font-size-xl:       1.25rem;    // 20px
+$font-size-2xl:      1.5rem;     // 24px
+$font-size-3xl:      1.875rem;   // 30px
+$font-size-4xl:      2.25rem;    // 36px
+$font-size-5xl:      3rem;       // 48px
+
+// Font weights
+$font-weight-regular: 400;
+$font-weight-medium:  500;
+$font-weight-semibold:600;
+$font-weight-bold:    700;
+
+
+// -----------------------------------------------------------------------------
+// Spacing — base unit 4px
+// Core: 16px (1u), 32px (2u), 100px sections
+// -----------------------------------------------------------------------------
+$space-1:    4px;
+$space-2:    8px;
+$space-3:    12px;
+$space-4:    16px;   // ← grid base unit
+$space-5:    20px;
+$space-6:    24px;
+$space-8:    32px;   // ← 2× grid unit
+$space-10:   40px;
+$space-12:   48px;
+$space-16:   64px;
+$space-20:   80px;
+$space-24:   96px;
+$space-section: 100px; // ← standard section vertical padding
+
+
+// -----------------------------------------------------------------------------
+// Layout
+// -----------------------------------------------------------------------------
+$viewport-max:    1600px;   // design max-width
+$container-width: 1400px;   // content container
+$container-px:    $space-8; // horizontal padding (mobile)
+$grid-gap:        $space-4; // 16px default gap
+$grid-gap-lg:     $space-8; // 32px wider gap
+
+
+// -----------------------------------------------------------------------------
+// Breakpoints
+// -----------------------------------------------------------------------------
+$bp-xs:   375px;
+$bp-sm:   576px;
+$bp-md:   768px;
+$bp-lg:   992px;
+$bp-xl:   1200px;
+$bp-2xl:  1400px;
+$bp-3xl:  $viewport-max;
+
+
+// -----------------------------------------------------------------------------
+// Borders & Radius
+// -----------------------------------------------------------------------------
+$border-color:    $color-border;
+$border-width:    1px;
+$border-style:    solid;
+$border:          $border-width $border-style $border-color;
+
+$radius-sm:   4px;
+$radius-md:   8px;
+$radius-lg:   12px;
+$radius-xl:   16px;
+$radius-full: 9999px;
+
+
+// -----------------------------------------------------------------------------
+// Shadows
+// -----------------------------------------------------------------------------
+$shadow-sm:   0 1px 4px rgba($color-dark-brown, 0.08);
+$shadow-md:   0 4px 16px rgba($color-dark-brown, 0.12);
+$shadow-lg:   0 8px 32px rgba($color-dark-brown, 0.16);
+
+
+// -----------------------------------------------------------------------------
+// Transitions
+// -----------------------------------------------------------------------------
+$transition-fast:   150ms ease;
+$transition-base:   250ms ease;
+$transition-slow:   400ms ease;
+
+
+// -----------------------------------------------------------------------------
+// Z-index layers
+// -----------------------------------------------------------------------------
+$z-base:      0;
+$z-raised:    10;
+$z-dropdown:  100;
+$z-sticky:    200;
+$z-overlay:   300;
+$z-modal:     400;
+$z-toast:     500;

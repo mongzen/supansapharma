@@ -1,0 +1,127 @@
+// =============================================================================
+// _layout.scss
+// Container, grid, section wrappers
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// Container
+// max 1400px, padding 32px each side, centred
+// -----------------------------------------------------------------------------
+.container {
+  @include container;
+}
+
+.container--narrow {
+  @include container;
+  max-width: 900px;
+}
+
+.container--wide {
+  @include container;
+  max-width: $viewport-max; // 1600px — bleed to viewport
+}
+
+
+// -----------------------------------------------------------------------------
+// Section wrapper
+// All page sections get .section base class
+// -----------------------------------------------------------------------------
+.section {
+  padding-block: $space-section; // 100px top & bottom
+
+  // Tighter on mobile
+  @include respond-below(md) {
+    padding-block: 60px;
+  }
+}
+
+// Section background variants
+.section--ivory   { background-color: $color-ivory; }
+.section--cream   { background-color: $color-cream; }
+.section--forest  { background-color: $color-forest; color: $color-text-light; }
+.section--dark    { background-color: $color-dark-brown; color: $color-text-light; }
+.section--white   { background-color: #fff; }
+
+
+// -----------------------------------------------------------------------------
+// Section header (eyebrow + title + lead)
+// -----------------------------------------------------------------------------
+.section__header {
+  margin-block-end: $space-12;
+  text-align: center;
+
+  .eyebrow { color: $color-secondary; }
+  h2 { color: $color-primary; margin-block: $space-3 $space-4; }
+
+  // Light-on-dark variant
+  .section--forest &,
+  .section--dark & {
+    h2     { color: $color-text-light; }
+    .lead  { color: rgba(#fff, 0.75); }
+  }
+}
+
+.section__header--left { text-align: left; }
+
+
+// -----------------------------------------------------------------------------
+// Grid systems
+// 4-col → 12-col responsive auto grid
+// -----------------------------------------------------------------------------
+
+// Auto-responsive card grid
+.grid {
+  display: grid;
+  gap: $grid-gap; // 16px
+
+  &--gap-lg { gap: $grid-gap-lg; } // 32px
+}
+
+// Fixed column helpers
+.grid--2  { @include respond-to(md) { grid-template-columns: repeat(2, 1fr); } }
+.grid--3  {
+  @include respond-to(md)  { grid-template-columns: repeat(2, 1fr); }
+  @include respond-to(lg)  { grid-template-columns: repeat(3, 1fr); }
+}
+.grid--4  {
+  @include respond-to(sm)  { grid-template-columns: repeat(2, 1fr); }
+  @include respond-to(xl)  { grid-template-columns: repeat(4, 1fr); }
+}
+
+// 2-col asymmetric (content + sidebar)
+.grid--sidebar {
+  @include respond-to(lg) {
+    grid-template-columns: 1fr 420px;
+    gap: $grid-gap-lg;
+  }
+}
+
+// Reverse order on mobile
+.grid--reverse-mobile {
+  @include respond-below(md) { direction: rtl; > * { direction: ltr; } }
+}
+
+
+// -----------------------------------------------------------------------------
+// Flex row utilities
+// -----------------------------------------------------------------------------
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $grid-gap;
+}
+
+.row--center   { justify-content: center; }
+.row--between  { justify-content: space-between; }
+.row--align-center { align-items: center; }
+
+
+// -----------------------------------------------------------------------------
+// Viewport-constrained wrapper (max 1600px body)
+// -----------------------------------------------------------------------------
+.site-wrapper {
+  max-width: $viewport-max;
+  margin-inline: auto;
+  overflow-x: hidden;
+}

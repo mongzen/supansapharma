@@ -1,0 +1,22 @@
+// =============================================================================
+// main.scss
+// Entry point — import order matters
+// =============================================================================
+
+// 1. Design tokens (must be first — everything else depends on these)
+@use 'variables' as *;
+
+// 2. Mixins & helpers (no output CSS, safe to import early)
+@use 'mixins' as *;
+
+// 3. Reset / normalise
+@use 'reset';
+
+// 4. Typography (font import + scale)
+@use 'typography';
+
+// 5. Layout (container, grid, sections)
+@use 'layout';
+
+// 6. UI components
+@use 'components';

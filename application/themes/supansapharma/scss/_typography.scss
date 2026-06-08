@@ -1,0 +1,107 @@
+// =============================================================================
+// _typography.scss
+// Global font import + heading/body scale
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// Google Fonts — Noto Looped Thai UI
+// -----------------------------------------------------------------------------
+@import url('https://fonts.googleapis.com/css2?family=Noto+Looped+Thai+UI:wght@400;500;600;700&display=swap');
+
+
+// -----------------------------------------------------------------------------
+// Headings
+// -----------------------------------------------------------------------------
+h1, .h1 {
+  @include heading-style;
+  font-size: $font-size-3xl;
+
+  @include respond-to(md) { font-size: $font-size-4xl; }
+  @include respond-to(xl) { font-size: $font-size-5xl; }
+}
+
+h2, .h2 {
+  @include heading-style;
+  font-size: $font-size-2xl;
+
+  @include respond-to(md) { font-size: $font-size-3xl; }
+  @include respond-to(xl) { font-size: $font-size-4xl; }
+}
+
+h3, .h3 {
+  @include heading-style;
+  font-size: $font-size-xl;
+
+  @include respond-to(md) { font-size: $font-size-2xl; }
+}
+
+h4, .h4 {
+  @include heading-style;
+  font-size: $font-size-lg;
+
+  @include respond-to(md) { font-size: $font-size-xl; }
+}
+
+h5, .h5 {
+  @include heading-style;
+  font-size: $font-size-md;
+}
+
+h6, .h6 {
+  @include heading-style;
+  font-size: $font-size-sm;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+
+// -----------------------------------------------------------------------------
+// Body text
+// -----------------------------------------------------------------------------
+p {
+  margin-block-end: $space-4;
+  &:last-child { margin-block-end: 0; }
+}
+
+.lead {
+  font-size: $font-size-lg;
+  line-height: 1.75;
+  color: $color-muted;
+}
+
+.small,
+small {
+  font-size: $font-size-sm;
+}
+
+strong, b  { font-weight: $font-weight-bold; }
+em, i      { font-style: italic; }
+
+
+// -----------------------------------------------------------------------------
+// Section label / eyebrow
+// -----------------------------------------------------------------------------
+.eyebrow {
+  display: block;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-secondary;
+  margin-block-end: $space-3;
+}
+
+
+// -----------------------------------------------------------------------------
+// Links
+// -----------------------------------------------------------------------------
+a:not([class]) {
+  color: $color-primary;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: $color-secondary;
+    text-decoration: underline;
+  }
+}
