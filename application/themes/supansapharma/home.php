@@ -78,33 +78,15 @@ $view->inc('elements/header.php');
 ========================================================================== */ ?>
 <section
   class="section section--cream"
-  aria-labelledby="why-heading"
+  aria-label="ทำไมถึงเลือกสุพรรณษาเภสัช"
 >
   <div class="container">
 
-    <div class="grid grid--sidebar">
-
-      <!-- Left: numbered reasons -->
-      <div>
-        <div class="section__header section__header--left">
-          <h2 id="why-heading">ทำไมถึงเลือกสุพรรณษาเภสัช</h2>
-        </div>
-
-        <?php
-          $a = new Area('Why Choose Us — List');
-          $a->display($c);
-        ?>
-      </div>
-
-      <!-- Right: image -->
-      <div>
-        <?php
-          $a = new Area('Why Choose Us — Image');
-          $a->display($c);
-        ?>
-      </div>
-
-    </div><!-- /.grid -->
+    <?php
+      // Single unified block: numbered list + badge heading + image, rendered internally
+      $a = new Area('Why Choose Us');
+      $a->display($c);
+    ?>
 
   </div>
 </section>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<schema version="0.3">
+
+	<table name="btWhyChooseUs">
+
+		<field name="bID" type="I">
+			<key/>
+			<unsigned/>
+		</field>
+
+		<field name="headingText" type="C" size="255">
+			<default value=""/>
+		</field>
+
+		<field name="leadText" type="X2">
+			<default value=""/>
+		</field>
+
+		<field name="imageFileID" type="I">
+			<unsigned/>
+			<default value="0"/>
+		</field>
+
+		<field name="item1Title" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="item1Text" type="X2">
+			<default value=""/>
+		</field>
+
+		<field name="item2Title" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="item2Text" type="X2">
+			<default value=""/>
+		</field>
+
+		<field name="item3Title" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="item3Text" type="X2">
+			<default value=""/>
+		</field>
+
+	</table>
+
+</schema>

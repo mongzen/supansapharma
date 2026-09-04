@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<schema version="0.3">
+
+	<table name="btCtaBanner">
+
+		<field name="bID" type="I">
+			<key/>
+			<unsigned/>
+		</field>
+
+		<field name="imageFileID" type="I">
+			<unsigned/>
+			<default value="0"/>
+		</field>
+
+		<field name="headline" type="X2">
+			<default value=""/>
+		</field>
+		<field name="subheadline" type="X2">
+			<default value=""/>
+		</field>
+
+		<field name="buttonPrimaryText" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="buttonPrimaryUrl" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="buttonSecondaryText" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="buttonSecondaryUrl" type="C" size="255">
+			<default value=""/>
+		</field>
+
+		<field name="box1ImageFileID" type="I">
+			<unsigned/>
+			<default value="0"/>
+		</field>
+		<field name="box1Title" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="box1Text" type="X2">
+			<default value=""/>
+		</field>
+		<field name="box1ButtonText" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="box1ButtonUrl" type="C" size="255">
+			<default value=""/>
+		</field>
+
+		<field name="box2Title" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="box2Text" type="X2">
+			<default value=""/>
+		</field>
+
+		<field name="box3Title" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="box3Text" type="X2">
+			<default value=""/>
+		</field>
+
+	</table>
+
+</schema>

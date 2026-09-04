@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<schema version="0.3">
+
+	<table name="btAnnouncementBanner">
+
+		<field name="bID" type="I">
+			<key/>
+			<unsigned/>
+		</field>
+
+		<field name="imageFileID" type="I">
+			<unsigned/>
+			<default value="0"/>
+		</field>
+
+		<field name="badgeLabel" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="dateMonth" type="C" size="100">
+			<default value=""/>
+		</field>
+		<field name="dateDay" type="C" size="20">
+			<default value=""/>
+		</field>
+		<field name="dateYear" type="C" size="20">
+			<default value=""/>
+		</field>
+		<field name="weekdayLabel" type="C" size="100">
+			<default value=""/>
+		</field>
+
+		<field name="titleLine1" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="highlightText" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="titleLine2" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="eventDateText" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="noteText" type="X2">
+			<default value=""/>
+		</field>
+
+		<field name="button1Text" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="button1Url" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="button2Text" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="button2Url" type="C" size="255">
+			<default value=""/>
+		</field>
+
+	</table>
+
+</schema>

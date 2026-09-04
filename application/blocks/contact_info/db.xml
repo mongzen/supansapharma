@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<schema version="0.3">
+
+	<table name="btContactInfo">
+
+		<field name="bID" type="I">
+			<key/>
+			<unsigned/>
+		</field>
+
+		<field name="contactHeading" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="phone" type="C" size="100">
+			<default value=""/>
+		</field>
+		<field name="lineOfficial" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="facebook" type="C" size="255">
+			<default value=""/>
+		</field>
+
+		<field name="hoursHeading" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="hoursText" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="hoursNote" type="X2">
+			<default value=""/>
+		</field>
+
+		<field name="buttonText" type="C" size="255">
+			<default value=""/>
+		</field>
+		<field name="buttonUrl" type="C" size="255">
+			<default value=""/>
+		</field>
+
+	</table>
+
+</schema>

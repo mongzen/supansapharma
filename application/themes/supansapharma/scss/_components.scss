@@ -49,6 +49,18 @@
     }
   }
 
+  // Dark — forest filled (for light backgrounds)
+  &--dark {
+    background-color: $color-primary;
+    color: #fff;
+    border-color: $color-primary;
+
+    &:hover {
+      background-color: #0e2521; // darken($color-primary, 6%)
+      border-color: #0e2521;
+    }
+  }
+
   // Size variants
   &--sm {
     padding: $space-2 $space-5;
@@ -123,6 +135,21 @@
     }
 
     &:hover::after { transform: translateX(4px); }
+
+    // Filled pill-button variant (e.g. article "read more" buttons)
+    &--button {
+      background: #B4794C;
+      color: #fff;
+      padding: $space-2 $space-5;
+      border-radius: $radius-full;
+      gap: $space-2;
+
+      &:hover {
+        background: #986640; // darken(#B4794C, 8%)
+      }
+
+      &:hover::after { transform: translateX(4px); }
+    }
   }
 
   // Horizontal card
@@ -136,6 +163,18 @@
     .card__image {
       aspect-ratio: auto;
       min-height: 200px;
+    }
+
+    .card__body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: $space-2;
+    }
+
+    .card__link {
+      margin-block-start: $space-2;
     }
   }
 }
@@ -569,4 +608,14 @@
 // -----------------------------------------------------------------------------
 .ccm-page-edit-mode {
   .section { outline: 1px dashed rgba($color-secondary, 0.3); }
+}
+
+
+// -----------------------------------------------------------------------------
+// Section footer action (e.g. "View all" button centered under a block area)
+// -----------------------------------------------------------------------------
+.section__footer-action {
+  display: flex;
+  justify-content: center;
+  margin-block-start: $space-10;
 }

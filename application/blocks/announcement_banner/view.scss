@@ -1,0 +1,188 @@
+// announcement_banner block — self-contained styles (hardcoded tokens, matches theme _variables.scss)
+
+.announcement-banner {
+  position: relative;
+}
+
+.announcement-banner__panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto 32px;
+  border-radius: 28px;
+  background: rgba(247, 242, 234, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(23, 59, 53, 0.18);
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.announcement-banner__date-card {
+  border-radius: 20px;
+  background: #173b35;
+  color: #f6fbdf;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.announcement-banner__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(246, 251, 223, 0.12);
+  font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.announcement-banner__month {
+  font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+  font-size: 16px;
+  color: rgba(246, 251, 223, 0.8);
+}
+
+.announcement-banner__day {
+  font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.announcement-banner__year {
+  font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+  font-size: 16px;
+  color: rgba(246, 251, 223, 0.8);
+  margin-bottom: 8px;
+}
+
+.announcement-banner__weekday {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(246, 251, 223, 0.9);
+  color: #173b35;
+  font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.announcement-banner__detail-card {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.announcement-banner__title {
+  margin: 0;
+  font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #2f2418;
+}
+
+.announcement-banner__highlight {
+  color: #d1330f;
+}
+
+.announcement-banner__divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 260px;
+  margin: 6px 0;
+  color: #173b35;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(47, 36, 24, 0.25);
+  }
+}
+
+.announcement-banner__event-date {
+  margin: 0;
+  font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #173b35;
+}
+
+.announcement-banner__note {
+  margin: 0;
+  font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(47, 36, 24, 0.65);
+}
+
+.announcement-banner__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.announcement-banner__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  font-family: 'Noto Sans Thai Looped', 'Noto Sans Thai', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+
+  &--dark {
+    background: #173b35;
+    color: #f6fbdf;
+    border-color: #173b35;
+
+    &:hover,
+    &:focus {
+      background: #0f2924;
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    color: #2f2418;
+    border-color: rgba(47, 36, 24, 0.35);
+
+    &:hover,
+    &:focus {
+      background: rgba(47, 36, 24, 0.06);
+    }
+  }
+}
