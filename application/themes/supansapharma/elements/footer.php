@@ -20,10 +20,8 @@ $site = Site::getSite();
   <footer class="footer" role="contentinfo">
     <div class="footer__inner">
 
-      <!-- Footer content editable via Global Areas / Stacks -->
-      <div class="footer__grid">
+      <div class="footer__layout">
 
-        <!-- Brand column -->
         <div class="footer__brand">
           <div class="footer__brand-logo">
             <?php
@@ -34,8 +32,8 @@ $site = Site::getSite();
                 <img
                   src="<?= $themeUrl ?>/images/logo.svg"
                   alt="<?= h($site->getSiteName()) ?>"
-                  width="140"
-                  height="42"
+                  width="240"
+                  height="41"
                 >
               <?php else : ?>
                 <span style="font-size:1rem;font-weight:700;color:#fff;">
@@ -47,47 +45,55 @@ $site = Site::getSite();
             $a = new GlobalArea('Footer Brand');
             $a->display($c);
           ?>
-        </div><!-- /.footer__brand -->
-
-        <!-- Link columns (Global Area per column) -->
-        <div class="footer__col">
-          <?php
-            $a = new GlobalArea('Footer Links 1');
-            $a->display($c);
-          ?>
         </div>
 
-        <div class="footer__col">
-          <?php
-            $a = new GlobalArea('Footer Links 2');
-            $a->display($c);
-          ?>
+        <div class="footer__right">
+          <div class="footer__columns">
+            <div class="footer__col">
+              <?php
+                $a = new GlobalArea('Footer Links 1');
+                $a->display($c);
+              ?>
+            </div>
+
+            <div class="footer__col">
+              <?php
+                $a = new GlobalArea('Footer Links 2');
+                $a->display($c);
+              ?>
+            </div>
+
+            <div class="footer__col">
+              <?php
+                $a = new GlobalArea('Footer Links 3');
+                $a->display($c);
+              ?>
+            </div>
+          </div>
+
+          <div class="footer__note">
+            <?php
+              $a = new GlobalArea('Footer Note');
+              $a->display($c);
+            ?>
+          </div>
         </div>
 
-        <div class="footer__col">
-          <?php
-            $a = new GlobalArea('Footer Links 3');
-            $a->display($c);
-          ?>
-        </div>
+      </div>
 
-      </div><!-- /.footer__grid -->
-
-      <!-- Bottom bar -->
       <div class="footer__bottom">
-        <p>
-          &copy; <?= date('Y') ?>
-          <?= h($site->getSiteName()) ?>.
-          สงวนลิขสิทธิ์ทุกประการ.
+        <p class="footer__copyright">
+          &copy; <?= date('Y') ?> Supansa Pharmacy. All rights reserved.
         </p>
-        <?php
-          $a = new GlobalArea('Footer Legal');
-          $a->display($c);
-        ?>
-      </div><!-- /.footer__bottom -->
 
-    </div><!-- /.footer__inner -->
-  </footer><!-- /.footer -->
+        <nav class="footer__bottom-links" aria-label="เมนูส่วนท้าย">
+          <a href="<?= DIR_REL ?>/privacy-policy">นโยบายความเป็นส่วนตัว</a>
+          <a href="<?= DIR_REL ?>/terms-of-use">ข้อกำหนดการใช้งาน</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
 
 </div><!-- /.site-wrapper -->
 

@@ -145,42 +145,128 @@
 // Navbar
 // -----------------------------------------------------------------------------
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: $z-sticky;
-  background: #fff;
-  box-shadow: $shadow-sm;
+  background: transparent;
+
+  // ConcreteCMS toolbar offset (logged-in edit mode)
+  .ccm-toolbar-visible &,
+  body.ccm-toolbar-visible &,
+  body.ccm-edit-mode & {
+    top: 49px;
+  }
 
   &__inner {
-    @include container;
+    width: 100%;
+    max-width: $viewport-max;
+    margin-inline: auto;
+    padding-inline: 62px;
     @include flex(row, center, space-between);
-    height: 72px;
+    height: 100px;
+
+    @include respond-below(lg) {
+      padding-inline: $space-6;
+      height: 76px;
+    }
   }
 
   &__logo {
+    width: 240px;
+    height: 41px;
     flex-shrink: 0;
+    aspect-ratio: 240 / 41;
+    @include flex-center;
+    justify-content: flex-start;
 
-    img { height: 48px; width: auto; }
+    img {
+      width: 240px;
+      height: 41px;
+      object-fit: contain;
+    }
   }
 
   &__menu {
-    @include flex(row, center, flex-end);
-    gap: $space-6;
+    @include flex(row, center, center);
+    width: 676px;
+    gap: 32px;
+    flex-shrink: 0;
+
+    ul {
+      @include flex(row, center, center);
+      width: 100%;
+      gap: 32px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    a {
+      color: $color-text-light;
+      text-align: center;
+      font-family: $font-primary, $font-fallback;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: $font-weight-regular;
+      line-height: normal;
+      text-transform: uppercase;
+      transition: color $transition-fast;
+    }
+
+    a:hover,
+    a:focus {
+      color: rgba($color-text-light, 0.82);
+    }
+
+    a.active,
+    a[aria-current='page'],
+    .nav-selected > a {
+      color: $color-text;
+    }
 
     @include respond-below(lg) { display: none; }
   }
 
-  &__link {
-    font-size: $font-size-md;
-    font-weight: $font-weight-medium;
-    color: $color-text;
-    transition: color $transition-fast;
-
-    &:hover,
-    &.active { color: $color-primary; }
-  }
-
   &__cta {
+    @include flex-center;
+    flex-shrink: 0;
+
+    a,
+    .btn {
+      width: 173px;
+      height: 50px;
+      border-radius: 40px;
+      background: $color-secondary;
+      color: $color-ivory;
+      text-align: center;
+      font-family: $font-primary, $font-fallback;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: $font-weight-semibold;
+      line-height: normal;
+      text-transform: uppercase;
+      @include flex-center;
+      padding: 0;
+      border: 0;
+    }
+
+    a:hover,
+    a:focus,
+    .btn:hover,
+    .btn:focus {
+      background: darken($color-secondary, 8%);
+      color: $color-ivory;
+    }
+
     @include respond-below(lg) { display: none; }
   }
 
@@ -189,7 +275,7 @@
     @include flex-center;
     width: 40px;
     height: 40px;
-    color: $color-text;
+    color: $color-text-light;
 
     @include respond-to(lg) { display: none; }
 
@@ -264,63 +350,216 @@
 // Footer
 // -----------------------------------------------------------------------------
 .footer {
-  background-color: $color-dark-brown;
-  color: rgba(#fff, 0.8);
-  padding-block: $space-16 $space-8;
+  background: #0e0e0e;
+  color: rgba($color-ivory, 0.8);
+  padding-top: 80px;
 
   &__inner {
-    @include container;
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
   }
 
-  &__grid {
-    display: grid;
-    gap: $space-10;
-    margin-block-end: $space-10;
+  &__layout {
+    display: flex;
+    width: 1400px;
+    max-width: calc(100% - 64px);
+    align-items: center;
+    gap: 120px;
+    margin-inline: auto;
+    margin-bottom: 72px;
 
-    @include respond-to(md) { grid-template-columns: repeat(2, 1fr); }
-    @include respond-to(lg) { grid-template-columns: 2fr repeat(3, 1fr); }
-  }
+    @include respond-below(xl) {
+      gap: 48px;
+      width: 100%;
+    }
 
-  &__brand-logo {
-    margin-block-end: $space-4;
-    img { height: 48px; filter: brightness(0) invert(1); }
-  }
-
-  &__desc {
-    font-size: $font-size-sm;
-    line-height: 1.7;
-  }
-
-  &__col-title {
-    font-size: $font-size-sm;
-    font-weight: $font-weight-bold;
-    color: #fff;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-block-end: $space-5;
-  }
-
-  &__links {
-    @include flex(column, flex-start, flex-start);
-    gap: $space-3;
-
-    a {
-      font-size: $font-size-sm;
-      color: rgba(#fff, 0.7);
-      transition: color $transition-fast;
-
-      &:hover { color: $color-secondary; }
+    @include respond-below(lg) {
+      max-width: calc(100% - 48px);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
     }
   }
 
+  &__brand {
+    display: flex;
+    width: 470px;
+    padding: 42px 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    background: #1a1a1a;
+
+    @include respond-below(lg) {
+      width: 100%;
+    }
+  }
+
+  &__brand,
+  &__brand * {
+    color: $color-ivory;
+  }
+
+  &__brand-logo {
+    margin: 0;
+
+    img {
+      width: 240px;
+      height: 41px;
+      object-fit: contain;
+      filter: none;
+    }
+  }
+
+  &__right {
+    display: inline-grid;
+    row-gap: 32px;
+    column-gap: 32px;
+    flex: 1 0 0;
+    grid-template-rows: repeat(2, fit-content(100%));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+
+    @include respond-below(lg) {
+      grid-template-columns: 1fr;
+      row-gap: 24px;
+    }
+  }
+
+  &__columns {
+    display: contents;
+  }
+
+  &__col {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    grid-row: span 1;
+    grid-column: span 1;
+
+    @include respond-below(lg) {
+      gap: 16px;
+    }
+
+    h2,
+    h3,
+    h4,
+    strong,
+    b,
+    .footer__col-title {
+      color: $color-ivory;
+      text-align: center;
+      font-family: $font-primary, $font-fallback;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: $font-weight-semibold;
+      line-height: normal;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+      align-self: stretch;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li,
+    p,
+    a {
+      color: $color-cream;
+      text-align: center;
+      font-family: $font-primary, $font-fallback;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: $font-weight-regular;
+      line-height: normal;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    a:hover,
+    a:focus {
+      color: $color-secondary;
+    }
+  }
+
+  &__note {
+    grid-column: 1 / -1;
+    color: rgba($color-ivory, 0.6);
+    font-family: $font-primary, $font-fallback;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: 26px;
+    letter-spacing: 0.54px;
+  }
+
   &__bottom {
-    padding-block-start: $space-6;
-    border-top: $border-width $border-style rgba(#fff, 0.15);
+    display: flex;
+    width: 1600px;
+    max-width: 100%;
+    min-height: 100px;
+    padding: 32px 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: auto;
+    border-top: 1px solid rgba($color-ivory, 0.2);
+
+    @include respond-below(lg) {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+  }
+
+  &__copyright {
+    color: rgba($color-ivory, 0.6);
+    font-family: $font-primary, $font-fallback;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    line-height: 26px;
+    letter-spacing: 0.54px;
+    margin: 0;
+  }
+
+  &__bottom-links {
     @include flex(row, center, space-between);
-    flex-wrap: wrap;
-    gap: $space-3;
-    font-size: $font-size-xs;
-    color: rgba(#fff, 0.5);
+    gap: 32px;
+
+    a {
+      color: rgba($color-ivory, 0.6);
+      font-family: $font-primary, $font-fallback;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: $font-weight-regular;
+      line-height: 26px;
+      letter-spacing: 0.54px;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        color: $color-ivory;
+      }
+    }
+
+    @include respond-below(lg) {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
   }
 }
 

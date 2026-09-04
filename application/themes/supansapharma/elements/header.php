@@ -71,8 +71,8 @@ $themeUrl    = $activeTheme
             <img
               src="<?= $themeUrl ?>/images/logo.svg"
               alt="<?= h($site->getSiteName()) ?>"
-              width="160"
-              height="48"
+              width="240"
+              height="41"
             >
           <?php else : ?>
             <span style="font-size:1.25rem;font-weight:700;color:#173B35;">

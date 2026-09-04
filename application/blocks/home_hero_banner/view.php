@@ -22,7 +22,12 @@ $buttonSecondaryTextValue = trim((string) ($buttonSecondaryText ?? ''));
 $buttonSecondaryUrlValue = trim((string) ($buttonSecondaryUrl ?? ''));
 ?>
 
-<div class="home-hero-banner" style="--home-hero-banner-bg: url('<?= h($backgroundUrl) ?>');">
+<div class="home-hero-banner">
+	<div class="home-hero-banner__background" aria-hidden="true">
+		<img class="home-hero-banner__background-image" src="<?= h($backgroundUrl) ?>" alt="">
+		<div class="home-hero-banner__overlay"></div>
+	</div>
+
 	<div class="home-hero-banner__inner">
 		<div class="home-hero-banner__content">
 			<h1 class="home-hero-banner__title"><?= nl2br(h($headlineText)) ?></h1>
