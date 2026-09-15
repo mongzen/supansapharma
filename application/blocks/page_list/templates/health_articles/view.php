@@ -2,7 +2,7 @@
 /**
  * Custom Page List template: health_articles
  *
- * Renders each result as a horizontal card (.card.card--horizontal), matching
+ * Renders each result as a horizontal card (.health-articles__card), matching
  * the "สาระสุขภาพ" (Health Articles) section of the Home page design.
  * Point a "Page List" block at this template, filtered to the Health Article
  * page type, to populate the Home page's "Health Articles" area.
@@ -15,7 +15,6 @@
 defined('C5_EXECUTE') or die('Access Denied.');
 
 use Concrete\Core\Page\Theme\Theme;
-use Concrete\Core\Support\Facade\Application;
 
 $activeTheme = Theme::getSiteTheme();
 $themeUrl = $activeTheme
@@ -32,9 +31,9 @@ $pages = $pages ?? [];
 
 <div class="health-articles">
 	<?php if (empty($pages)): ?>
-		<p class="lead" style="text-align:center;"><?= t('No articles yet.') ?></p>
+		<p class="health-articles__empty"><?= t('No articles yet.') ?></p>
 	<?php else: ?>
-		<div class="health-articles__list" style="display:flex;flex-direction:column;gap:24px;">
+		<div class="health-articles__list">
 			<?php foreach ($pages as $post): ?>
 				<?php
 				if (!is_object($post)) {
@@ -51,23 +50,23 @@ $pages = $pages ?? [];
 					$imageUrl = $thumbnailObj->getURL();
 				}
 				?>
-				<article class="card card--horizontal">
-					<div class="card__image">
+				<article class="health-articles__card">
+					<div class="health-articles__image">
 						<img src="<?= h($imageUrl) ?>" alt="<?= h($title) ?>" loading="lazy">
 					</div>
-					<div class="card__body">
-						<h3 class="card__title"><?= h($title) ?></h3>
+					<div class="health-articles__body">
+						<h3 class="health-articles__title"><?= h($title) ?></h3>
 						<?php if ($description !== ''): ?>
-							<p class="card__text"><?= h($description) ?></p>
+							<p class="health-articles__text"><?= h($description) ?></p>
 						<?php endif; ?>
-						<a class="card__link card__link--button" href="<?= h($link) ?>"><?= t('อ่านสาระสุขภาพ') ?></a>
+						<a class="health-articles__link" href="<?= h($link) ?>"><?= t('อ่านสาระสุขภาพ') ?><span aria-hidden="true">→</span></a>
 					</div>
 				</article>
 			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
 
-	<div class="section__footer-action">
-		<a class="btn btn--dark" href="<?= h($viewAllUrl) ?>"><?= t('อ่านสาระสุขภาพทั้งหมด') ?></a>
+	<div class="health-articles__footer">
+		<a class="health-articles__all" href="<?= h($viewAllUrl) ?>"><?= t('อ่านสาระสุขภาพทั้งหมด') ?></a>
 	</div>
 </div>

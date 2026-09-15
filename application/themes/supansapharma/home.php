@@ -43,6 +43,32 @@ $view->inc('elements/header.php');
 
 
 <?php /* ==========================================================================
+   SECTION 6 — ANNOUNCEMENTS  (ประกาศจากทางร้าน)
+   Background: #E8DDC9 (cream)
+   Layout: section header + horizontal scroll / grid of announcement cards
+========================================================================== */ ?>
+<section
+  class="section section--cream section--announcements"
+  aria-labelledby="announce-heading"
+>
+  <div class="container">
+
+    <div class="section__header">
+      <h2 id="announce-heading">ประกาศจากทางร้าน</h2>
+      <p class="lead">ติดตามวันหยุดพิเศษ เวลาเปิด-ปิด และข่าวสารสำคัญของสุพรรณษาเภสัช</p>
+    </div>
+
+    <?php
+      $a = new Area('Announcements');
+      $a->setAreaGridMaximumColumns(12);
+      $a->display($c);
+    ?>
+
+  </div>
+</section>
+<!-- /announcements -->
+
+<?php /* ==========================================================================
    SECTION 2 — SERVICES  (บริการดูแลสุขภาพใกล้บ้านคุณ)
    Background: #F7F2EA (ivory)
    Layout: section header + 4-column card grid
@@ -117,14 +143,14 @@ $view->inc('elements/header.php');
    Layout: section header + 3 horizontal article cards + "ดูบทความทั้งหมด" button
 ========================================================================== */ ?>
 <section
-  class="section section--ivory"
+  class="section section--ivory section--health-articles"
   aria-labelledby="articles-heading"
 >
   <div class="container">
 
     <div class="section__header">
       <h2 id="articles-heading">สาระสุขภาพ</h2>
-      <p class="lead">อัพเดทข้อมูลสุขภาพจากร้านยาสุพรรณษาเภสัช</p>
+      <p class="lead">ความรู้เรื่องยาและการดูแลสุขภาพเบื้องต้น<br>ที่ช่วยให้คุณดูแลตัวเองและครอบครัวได้อย่างมั่นใจ</p>
     </div>
 
     <?php
@@ -137,33 +163,6 @@ $view->inc('elements/header.php');
   </div>
 </section>
 <!-- /health-articles -->
-
-
-<?php /* ==========================================================================
-   SECTION 6 — ANNOUNCEMENTS  (ประกาศจากทางร้าน)
-   Background: #E8DDC9 (cream)
-   Layout: section header + horizontal scroll / grid of announcement cards
-========================================================================== */ ?>
-<section
-  class="section section--cream"
-  aria-labelledby="announce-heading"
->
-  <div class="container">
-
-    <div class="section__header">
-      <h2 id="announce-heading">ประกาศจากทางร้าน</h2>
-      <p class="lead">ข่าวสารและประกาศจากร้านยาสุพรรณษาเภสัช</p>
-    </div>
-
-    <?php
-      $a = new Area('Announcements');
-      $a->setAreaGridMaximumColumns(12);
-      $a->display($c);
-    ?>
-
-  </div>
-</section>
-<!-- /announcements -->
 
 
 <?php /* ==========================================================================
