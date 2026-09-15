@@ -8,12 +8,12 @@ $themeUrl = $activeTheme
 	: rtrim(DIR_REL . '/application/themes/supansapharma', '/');
 
 $backgroundUrl = $themeUrl . '/images/bg.webp';
-if (isset($imageFileObject) && is_object($imageFileObject) && method_exists($imageFileObject, 'getURL')) {
+if (isset($imageFileObject) && is_object($imageFileObject)) {
 	$backgroundUrl = $imageFileObject->getURL();
 }
 
 $box1ImageUrl = null;
-if (isset($box1ImageFileObject) && is_object($box1ImageFileObject) && method_exists($box1ImageFileObject, 'getURL')) {
+if (isset($box1ImageFileObject) && is_object($box1ImageFileObject)) {
 	$box1ImageUrl = $box1ImageFileObject->getURL();
 }
 
@@ -37,10 +37,6 @@ $box3TextValue = trim((string) ($box3Text ?? ''));
 ?>
 
 <div class="cta-banner">
-	<div class="cta-banner__background" aria-hidden="true">
-		<img class="cta-banner__background-image" src="<?= h($backgroundUrl) ?>" alt="">
-		<div class="cta-banner__overlay"></div>
-	</div>
 
 	<div class="cta-banner__inner">
 		<div class="cta-banner__content">
@@ -69,6 +65,10 @@ $box3TextValue = trim((string) ($box3Text ?? ''));
 
 		<div class="cta-banner__boxes">
 			<div class="cta-banner__box cta-banner__box--featured">
+				<div class="cta-banner__background" aria-hidden="true">
+					<img class="cta-banner__background-image" src="<?= h($backgroundUrl) ?>" alt="">
+					<div class="cta-banner__overlay"></div>
+				</div>
 				<?php if ($box1ImageUrl): ?>
 					<div class="cta-banner__box-image">
 						<img src="<?= h($box1ImageUrl) ?>" alt="" loading="lazy">

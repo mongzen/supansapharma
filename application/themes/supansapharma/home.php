@@ -77,7 +77,7 @@ $view->inc('elements/header.php');
    Layout: numbered list left + image right
 ========================================================================== */ ?>
 <section
-  class="section section--cream"
+  class="section"
   aria-label="ทำไมถึงเลือกสุพรรณษาเภสัช"
 >
   <div class="container">
@@ -99,7 +99,7 @@ $view->inc('elements/header.php');
    Layout: text + 2 call-out boxes side-by-side
 ========================================================================== */ ?>
 <section
-  class="section section--forest"
+  class="section section--dark section--cta-banner"
   aria-labelledby="cta-heading"
 >
   <?php

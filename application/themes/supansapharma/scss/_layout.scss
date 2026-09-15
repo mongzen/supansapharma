@@ -43,7 +43,7 @@
 .section--ivory   { background-color: $color-ivory; }
 .section--cream   { background-color: $color-cream; }
 .section--forest  { background-color: $color-forest; color: $color-text-light; }
-.section--dark    { background-color: $color-dark-brown; color: $color-text-light; }
+.section--dark    { background-color: #B4794C; color: $color-text-light; }
 .section--white   { background-color: #fff; }
 
 
@@ -127,4 +127,11 @@
   // max-width: $viewport-max;
   margin-inline: auto;
   overflow-x: hidden;
+}
+
+
+.section {
+  &--cta-banner {
+    background-image: url('/application/themes/supansapharma/images/bg-shop.webp');
+  }
 }

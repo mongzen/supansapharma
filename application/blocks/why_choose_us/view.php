@@ -8,7 +8,7 @@ $themeUrl = $activeTheme
 	: rtrim(DIR_REL . '/application/themes/supansapharma', '/');
 
 $imageUrl = $themeUrl . '/images/bg.webp';
-if (isset($imageFileObject) && is_object($imageFileObject) && method_exists($imageFileObject, 'getURL')) {
+if (isset($imageFileObject) && is_object($imageFileObject)) {
 	$imageUrl = $imageFileObject->getURL();
 }
 
