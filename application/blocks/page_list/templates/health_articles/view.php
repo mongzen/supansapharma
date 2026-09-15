@@ -26,16 +26,16 @@ $placeholderImage = $themeUrl . '/images/bg.webp';
 
 $viewAllUrl = '/health-articles';
 
-/** @var \Concrete\Core\Page\Page[] $posts */
-$posts = $posts ?? [];
+/** @var \Concrete\Core\Page\Page[] $pages */
+$pages = $pages ?? [];
 ?>
 
 <div class="health-articles">
-	<?php if (empty($posts)): ?>
+	<?php if (empty($pages)): ?>
 		<p class="lead" style="text-align:center;"><?= t('No articles yet.') ?></p>
 	<?php else: ?>
 		<div class="health-articles__list" style="display:flex;flex-direction:column;gap:24px;">
-			<?php foreach ($posts as $post): ?>
+			<?php foreach ($pages as $post): ?>
 				<?php
 				if (!is_object($post)) {
 					continue;
@@ -47,7 +47,7 @@ $posts = $posts ?? [];
 
 				$imageUrl = $placeholderImage;
 				$thumbnailObj = method_exists($post, 'getAttribute') ? $post->getAttribute('thumbnail') : null;
-				if (is_object($thumbnailObj) && method_exists($thumbnailObj, 'getURL')) {
+				if (is_object($thumbnailObj)) {
 					$imageUrl = $thumbnailObj->getURL();
 				}
 				?>

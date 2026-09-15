@@ -3,9 +3,8 @@
 // Container, grid, section wrappers
 // =============================================================================
 
-@use 'variables' as *;
-@use 'mixins' as *;
-
+@use "variables" as *;
+@use "mixins" as *;
 
 // -----------------------------------------------------------------------------
 // Container
@@ -25,7 +24,6 @@
   max-width: $viewport-max; // 1600px — bleed to viewport
 }
 
-
 // -----------------------------------------------------------------------------
 // Section wrapper
 // All page sections get .section base class
@@ -40,12 +38,23 @@
 }
 
 // Section background variants
-.section--ivory   { background-color: $color-ivory; }
-.section--cream   { background-color: $color-cream; }
-.section--forest  { background-color: $color-forest; color: $color-text-light; }
-.section--dark    { background-color: #B4794C; color: $color-text-light; }
-.section--white   { background-color: #fff; }
-
+.section--ivory {
+  background-color: $color-ivory;
+}
+.section--cream {
+  background-color: $color-cream;
+}
+.section--forest {
+  background-color: $color-forest;
+  color: $color-text-light;
+}
+.section--dark {
+  background-color: #b4794c;
+  color: $color-text-light;
+}
+.section--white {
+  background-color: #fff;
+}
 
 // -----------------------------------------------------------------------------
 // Section header (eyebrow + title + lead)
@@ -54,19 +63,29 @@
   margin-block-end: $space-12;
   text-align: center;
 
-  .eyebrow { color: $color-secondary; }
-  h2 { color: $color-primary; margin-block: $space-3 $space-4; }
+  .eyebrow {
+    color: $color-secondary;
+  }
+  h2 {
+    color: $color-primary;
+    margin-block: $space-3 $space-4;
+  }
 
   // Light-on-dark variant
   .section--forest &,
   .section--dark & {
-    h2     { color: $color-text-light; }
-    .lead  { color: rgba(#fff, 0.75); }
+    h2 {
+      color: $color-text-light;
+    }
+    .lead {
+      color: rgba(#fff, 0.75);
+    }
   }
 }
 
-.section__header--left { text-align: left; }
-
+.section__header--left {
+  text-align: left;
+}
 
 // -----------------------------------------------------------------------------
 // Grid systems
@@ -78,18 +97,32 @@
   display: grid;
   gap: $grid-gap; // 16px
 
-  &--gap-lg { gap: $grid-gap-lg; } // 32px
+  &--gap-lg {
+    gap: $grid-gap-lg;
+  } // 32px
 }
 
 // Fixed column helpers
-.grid--2  { @include respond-to(md) { grid-template-columns: repeat(2, 1fr); } }
-.grid--3  {
-  @include respond-to(md)  { grid-template-columns: repeat(2, 1fr); }
-  @include respond-to(lg)  { grid-template-columns: repeat(3, 1fr); }
+.grid--2 {
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-.grid--4  {
-  @include respond-to(sm)  { grid-template-columns: repeat(2, 1fr); }
-  @include respond-to(xl)  { grid-template-columns: repeat(4, 1fr); }
+.grid--3 {
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.grid--4 {
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include respond-to(xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 // 2-col asymmetric (content + sidebar)
@@ -102,9 +135,13 @@
 
 // Reverse order on mobile
 .grid--reverse-mobile {
-  @include respond-below(md) { direction: rtl; > * { direction: ltr; } }
+  @include respond-below(md) {
+    direction: rtl;
+    > * {
+      direction: ltr;
+    }
+  }
 }
-
 
 // -----------------------------------------------------------------------------
 // Flex row utilities
@@ -115,10 +152,15 @@
   gap: $grid-gap;
 }
 
-.row--center   { justify-content: center; }
-.row--between  { justify-content: space-between; }
-.row--align-center { align-items: center; }
-
+.row--center {
+  justify-content: center;
+}
+.row--between {
+  justify-content: space-between;
+}
+.row--align-center {
+  align-items: center;
+}
 
 // -----------------------------------------------------------------------------
 // Viewport-constrained wrapper (max 1600px body)
@@ -129,9 +171,11 @@
   overflow-x: hidden;
 }
 
-
 .section {
   &--cta-banner {
-    background-image: url('/application/themes/supansapharma/images/bg-shop.webp');
+    background-image: url("/application/themes/supansapharma/images/bg-shop.webp");
+    background-size: 100% auto;
+    background-position: 0 0;
+    background-repeat: no-repeat;
   }
 }

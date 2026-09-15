@@ -35,20 +35,20 @@ class Controller extends BlockController
 		$this->set('imageFileObject', null);
 		$this->set('box1ImageFileID', 0);
 		$this->set('box1ImageFileObject', null);
-		$this->set('headline', 'ร้านยาใกล้บ้าน ที่พร้อมดูแลทุกคนในครอบครัว');
+		$this->set('headline', "ร้านยาใกล้บ้าน\nที่พร้อมดูแลทุกคนในครอบครัว");
 		$this->set('subheadline', 'ให้คำปรึกษาเรื่องยา เวชภัณฑ์ และสุขภาพเบื้องต้น ด้วยความใส่ใจจากเภสัชกร');
-		$this->set('buttonPrimaryText', 'ติดต่อเรา');
+		$this->set('buttonPrimaryText', 'ติดต่อสอบถาม');
 		$this->set('buttonPrimaryUrl', '/contact');
 		$this->set('buttonSecondaryText', 'รู้จักร้านของเรา');
 		$this->set('buttonSecondaryUrl', '/about');
-		$this->set('box1Title', 'คำแนะนำเรื่องยา ที่เข้าใจง่ายและใกล้ชิด');
-		$this->set('box1Text', 'เภสัชกรพร้อมรับฟังอาการ ตรวจสอบยาที่เคยใช้ และให้คำแนะนำอย่างเหมาะสมกับแต่ละคน');
+		$this->set('box1Title', "คำแนะนำเรื่องยา\nที่เข้าใจง่ายและใกล้ชิด");
+		$this->set('box1Text', "เภสัชกรพร้อมรับฟังอาการ ตรวจสอบยาที่ใช้อยู่\nและให้คำแนะนำอย่างเหมาะสมกับแต่ละคน");
 		$this->set('box1ButtonText', 'ปรึกษาเภสัชกร');
 		$this->set('box1ButtonUrl', '/contact');
-		$this->set('box2Title', 'ดูแลสุขภาพ ของทุกคนในบ้าน');
-		$this->set('box2Text', 'พร้อมแนะนำยาและเวชภัณฑ์ สำหรับการดูแลเบื้องต้นในชีวิตประจำวัน');
-		$this->set('box3Title', 'ติดตามและแนะนำ ต่อเนื่อง');
-		$this->set('box3Text', 'แนะนำการสังเกตอาการการใช้ยาอย่างปลอดภัย และส่งต่อพบแพทย์เมื่อจำเป็น');
+		$this->set('box2Title', "ดูแลสุขภาพ\nของทุกคนในบ้าน");
+		$this->set('box2Text', "พร้อมแนะนำยาและเวชภัณฑ์\nสำหรับการดูแลเบื้องต้นในชีวิตประจำวัน");
+		$this->set('box3Title', "ติดตามและแนะนำ\nต่อเนื่อง");
+		$this->set('box3Text', "แนะนำการสังเกตอาการการใช้ยาอย่างปลอดภัย\nและส่งต่อพบแพทย์เมื่อจำเป็น");
 	}
 
 	public function edit()

@@ -95,12 +95,12 @@ $view->inc('elements/header.php');
 
 <?php /* ==========================================================================
    SECTION 4 — CTA BANNER  (ร้านยาใกล้บ้าน)
-   Background: #173B35 (forest) — dark full-width band with photo
-   Layout: text + 2 call-out boxes side-by-side
+   Background: warm brown with a full-width pharmacy photo
+   Layout: heading and actions, featured card left, two stacked cards right
 ========================================================================== */ ?>
 <section
   class="section section--dark section--cta-banner"
-  aria-labelledby="cta-heading"
+  aria-label="<?= t('Pharmacy advice and care') ?>"
 >
   <?php
     $a = new Area('CTA Banner');

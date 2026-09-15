@@ -7,7 +7,7 @@ $themeUrl = $activeTheme
 	? rtrim($activeTheme->getThemeURL(), '/')
 	: rtrim(DIR_REL . '/application/themes/supansapharma', '/');
 
-$backgroundUrl = $themeUrl . '/images/bg.webp';
+$backgroundUrl = $themeUrl . '/images/bg-shop.webp';
 if (isset($imageFileObject) && is_object($imageFileObject)) {
 	$backgroundUrl = $imageFileObject->getURL();
 }
@@ -37,14 +37,13 @@ $box3TextValue = trim((string) ($box3Text ?? ''));
 ?>
 
 <div class="cta-banner">
-
 	<div class="cta-banner__inner">
 		<div class="cta-banner__content">
 			<?php if ($headlineValue !== ''): ?>
 				<h2 class="cta-banner__title"><?= nl2br(h($headlineValue)) ?></h2>
 			<?php endif; ?>
 			<?php if ($subheadlineValue !== ''): ?>
-				<p class="cta-banner__subtitle"><?= h($subheadlineValue) ?></p>
+				<p class="cta-banner__subtitle"><?= nl2br(h($subheadlineValue)) ?></p>
 			<?php endif; ?>
 
 			<?php if ($buttonPrimaryTextValue !== '' || $buttonSecondaryTextValue !== ''): ?>
@@ -66,8 +65,7 @@ $box3TextValue = trim((string) ($box3Text ?? ''));
 		<div class="cta-banner__boxes">
 			<div class="cta-banner__box cta-banner__box--featured">
 				<div class="cta-banner__background" aria-hidden="true">
-					<img class="cta-banner__background-image" src="<?= h($backgroundUrl) ?>" alt="">
-					<div class="cta-banner__overlay"></div>
+					<img class="cta-banner__background-image" src="<?= h($backgroundUrl) ?>" alt="" loading="lazy">
 				</div>
 				<?php if ($box1ImageUrl): ?>
 					<div class="cta-banner__box-image">
@@ -76,10 +74,10 @@ $box3TextValue = trim((string) ($box3Text ?? ''));
 				<?php endif; ?>
 				<div class="cta-banner__box-body">
 					<?php if ($box1TitleValue !== ''): ?>
-						<h3 class="cta-banner__box-title"><?= h($box1TitleValue) ?></h3>
+						<h3 class="cta-banner__box-title"><?= nl2br(h($box1TitleValue)) ?></h3>
 					<?php endif; ?>
 					<?php if ($box1TextValue !== ''): ?>
-						<p class="cta-banner__box-text"><?= h($box1TextValue) ?></p>
+						<p class="cta-banner__box-text"><?= nl2br(h($box1TextValue)) ?></p>
 					<?php endif; ?>
 					<?php if ($box1ButtonTextValue !== ''): ?>
 						<a class="cta-banner__box-button" href="<?= h($box1ButtonUrlValue !== '' ? $box1ButtonUrlValue : '#') ?>">
@@ -93,10 +91,10 @@ $box3TextValue = trim((string) ($box3Text ?? ''));
 				<div class="cta-banner__box">
 					<div class="cta-banner__box-body">
 						<?php if ($box2TitleValue !== ''): ?>
-							<h3 class="cta-banner__box-title"><?= h($box2TitleValue) ?></h3>
+							<h3 class="cta-banner__box-title"><?= nl2br(h($box2TitleValue)) ?></h3>
 						<?php endif; ?>
 						<?php if ($box2TextValue !== ''): ?>
-							<p class="cta-banner__box-text"><?= h($box2TextValue) ?></p>
+							<p class="cta-banner__box-text"><?= nl2br(h($box2TextValue)) ?></p>
 						<?php endif; ?>
 					</div>
 				</div>
@@ -106,10 +104,10 @@ $box3TextValue = trim((string) ($box3Text ?? ''));
 				<div class="cta-banner__box">
 					<div class="cta-banner__box-body">
 						<?php if ($box3TitleValue !== ''): ?>
-							<h3 class="cta-banner__box-title"><?= h($box3TitleValue) ?></h3>
+							<h3 class="cta-banner__box-title"><?= nl2br(h($box3TitleValue)) ?></h3>
 						<?php endif; ?>
 						<?php if ($box3TextValue !== ''): ?>
-							<p class="cta-banner__box-text"><?= h($box3TextValue) ?></p>
+							<p class="cta-banner__box-text"><?= nl2br(h($box3TextValue)) ?></p>
 						<?php endif; ?>
 					</div>
 				</div>

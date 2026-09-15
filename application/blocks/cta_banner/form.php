@@ -59,7 +59,7 @@
 	</div>
 	<div class="form-group">
 		<label class="control-label" for="box1Title"><?= t('Box 1 Title') ?></label>
-		<input type="text" class="form-control" name="box1Title" id="box1Title" value="<?= h((string) ($box1Title ?? '')) ?>" maxlength="255">
+		<textarea class="form-control" name="box1Title" id="box1Title" rows="2" maxlength="255"><?= h((string) ($box1Title ?? '')) ?></textarea>
 	</div>
 	<div class="form-group">
 		<label class="control-label" for="box1Text"><?= t('Box 1 Text') ?></label>
@@ -78,7 +78,7 @@
 	<h4><?= t('Box 2') ?></h4>
 	<div class="form-group">
 		<label class="control-label" for="box2Title"><?= t('Box 2 Title') ?></label>
-		<input type="text" class="form-control" name="box2Title" id="box2Title" value="<?= h((string) ($box2Title ?? '')) ?>" maxlength="255">
+		<textarea class="form-control" name="box2Title" id="box2Title" rows="2" maxlength="255"><?= h((string) ($box2Title ?? '')) ?></textarea>
 	</div>
 	<div class="form-group">
 		<label class="control-label" for="box2Text"><?= t('Box 2 Text') ?></label>
@@ -89,7 +89,7 @@
 	<h4><?= t('Box 3') ?></h4>
 	<div class="form-group">
 		<label class="control-label" for="box3Title"><?= t('Box 3 Title') ?></label>
-		<input type="text" class="form-control" name="box3Title" id="box3Title" value="<?= h((string) ($box3Title ?? '')) ?>" maxlength="255">
+		<textarea class="form-control" name="box3Title" id="box3Title" rows="2" maxlength="255"><?= h((string) ($box3Title ?? '')) ?></textarea>
 	</div>
 	<div class="form-group">
 		<label class="control-label" for="box3Text"><?= t('Box 3 Text') ?></label>

@@ -3,9 +3,8 @@
 // Reusable UI components
 // =============================================================================
 
-@use 'variables' as *;
-@use 'mixins' as *;
-
+@use "variables" as *;
+@use "mixins" as *;
 
 // -----------------------------------------------------------------------------
 // Buttons
@@ -73,7 +72,6 @@
   }
 }
 
-
 // -----------------------------------------------------------------------------
 // Card
 // -----------------------------------------------------------------------------
@@ -86,7 +84,10 @@
     overflow: hidden;
     aspect-ratio: 16 / 10;
 
-    img { @include img-cover; transition: transform $transition-slow; }
+    img {
+      @include img-cover;
+      transition: transform $transition-slow;
+    }
   }
 
   &:hover &__image img {
@@ -130,15 +131,17 @@
     color: $color-primary;
 
     &::after {
-      content: '→';
+      content: "→";
       transition: transform $transition-fast;
     }
 
-    &:hover::after { transform: translateX(4px); }
+    &:hover::after {
+      transform: translateX(4px);
+    }
 
     // Filled pill-button variant (e.g. article "read more" buttons)
     &--button {
-      background: #B4794C;
+      background: #b4794c;
       color: #fff;
       padding: $space-2 $space-5;
       border-radius: $radius-full;
@@ -148,7 +151,9 @@
         background: #986640; // darken(#B4794C, 8%)
       }
 
-      &:hover::after { transform: translateX(4px); }
+      &:hover::after {
+        transform: translateX(4px);
+      }
     }
   }
 
@@ -179,12 +184,11 @@
   }
 }
 
-
 // -----------------------------------------------------------------------------
 // Navbar
 // -----------------------------------------------------------------------------
 .navbar {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -267,12 +271,14 @@
     }
 
     a.active,
-    a[aria-current='page'],
+    a[aria-current="page"],
     .nav-selected > a {
       color: $color-text;
     }
 
-    @include respond-below(lg) { display: none; }
+    @include respond-below(lg) {
+      display: none;
+    }
   }
 
   &__cta {
@@ -306,7 +312,9 @@
       color: $color-ivory;
     }
 
-    @include respond-below(lg) { display: none; }
+    @include respond-below(lg) {
+      display: none;
+    }
   }
 
   // Mobile toggle
@@ -316,12 +324,16 @@
     height: 40px;
     color: $color-text-light;
 
-    @include respond-to(lg) { display: none; }
+    @include respond-to(lg) {
+      display: none;
+    }
 
-    svg { width: 24px; height: 24px; }
+    svg {
+      width: 24px;
+      height: 24px;
+    }
   }
 }
-
 
 // -----------------------------------------------------------------------------
 // Hero
@@ -333,13 +345,18 @@
   color: #fff;
   overflow: hidden;
 
-  @include respond-to(lg) { min-height: 680px; }
+  @include respond-to(lg) {
+    min-height: 680px;
+  }
 
   &__bg {
     position: absolute;
     inset: 0;
 
-    img { @include img-cover; opacity: 0.45; }
+    img {
+      @include img-cover;
+      opacity: 0.45;
+    }
   }
 
   &__inner {
@@ -368,7 +385,9 @@
     color: #fff;
     margin-block-end: $space-6;
 
-    @include respond-to(xl) { font-size: $font-size-5xl; }
+    @include respond-to(xl) {
+      font-size: $font-size-5xl;
+    }
   }
 
   &__lead {
@@ -383,7 +402,6 @@
     flex-wrap: wrap;
   }
 }
-
 
 // -----------------------------------------------------------------------------
 // Footer
@@ -602,14 +620,14 @@
   }
 }
 
-
 // -----------------------------------------------------------------------------
 // Concrete5 / ConcreteCMS edit-mode utilities
 // -----------------------------------------------------------------------------
 .ccm-page-edit-mode {
-  .section { outline: 1px dashed rgba($color-secondary, 0.3); }
+  .section {
+    outline: 1px dashed rgba($color-secondary, 0.3);
+  }
 }
-
 
 // -----------------------------------------------------------------------------
 // Section footer action (e.g. "View all" button centered under a block area)
