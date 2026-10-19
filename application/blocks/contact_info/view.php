@@ -20,7 +20,7 @@ $buttonUrlValue = trim((string) ($buttonUrl ?? ''));
 				<h3 class="contact-info__heading"><?= h($contactHeadingValue) ?></h3>
 			<?php endif; ?>
 			<?php if ($phoneValue !== ''): ?>
-				<p class="contact-info__row"><?= t('Tel') ?>: <?= h($phoneValue) ?></p>
+				<p class="contact-info__row"><?= t('โทร') ?>: <?= h($phoneValue) ?></p>
 			<?php endif; ?>
 			<?php if ($lineOfficialValue !== ''): ?>
 				<p class="contact-info__row">LINE OFFICIAL: <?= h($lineOfficialValue) ?></p>

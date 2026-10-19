@@ -75,6 +75,12 @@
 // -----------------------------------------------------------------------------
 // Card
 // -----------------------------------------------------------------------------
+
+.section-services {
+  .card__image {
+    aspect-ratio: 4 / 3;
+  }
+}
 .card {
   @include card-base;
   background: #fff;
@@ -82,7 +88,7 @@
   &__image {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 9 / 16;
 
     img {
       @include img-cover;

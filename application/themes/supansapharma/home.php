@@ -74,7 +74,7 @@ $view->inc('elements/header.php');
    Layout: section header + 4-column card grid
 ========================================================================== */ ?>
 <section
-  class="section section--ivory"
+  class="section section--ivory section-services"
   aria-labelledby="services-heading"
 >
   <div class="container">
@@ -171,19 +171,20 @@ $view->inc('elements/header.php');
    Layout: photo/map left + contact details right
 ========================================================================== */ ?>
 <section
-  class="section section--forest"
+  class="section section--forest section--location"
   aria-labelledby="location-heading"
 >
   <div class="container">
 
     <div class="section__header">
-      <h2 id="location-heading" style="color:#fff;">ที่ตั้งและเวลาเปิดร้าน</h2>
+      <h2 id="location-heading">ที่ตั้งและเวลาเปิดร้าน</h2>
+      <p class="lead">แวะมาปรึกษาเรื่องยาและสุขภาพกับเราได้ที่สุพรรณษาเภสัช</p>
     </div>
 
-    <div class="grid grid--sidebar">
+    <div class="location-layout">
 
       <!-- Left: map / store image -->
-      <div>
+      <div class="location-layout__image">
         <?php
           $a = new Area('Location Image');
           $a->display($c);
@@ -191,7 +192,7 @@ $view->inc('elements/header.php');
       </div>
 
       <!-- Right: contact info + hours -->
-      <div>
+      <div class="location-layout__details">
         <?php
           $a = new Area('Contact Info');
           $a->display($c);
